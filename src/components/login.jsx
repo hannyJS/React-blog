@@ -50,8 +50,8 @@ export default function Login() {
                 <h3 className='text-2xl font-medium'>Login</h3>
                 <input type="email" placeholder="Email" className='border rounded-sm outline-blue-500 p-3' onChange={(e) => setEmail(e.target.value)} />
                 <input type="password" placeholder='Password' className='border rounded-sm outline-blue-500 p-3' onChange={(e) => setPassword(e.target.value)} />
-                <button className='rounded-sm p-3 bg-blue-500' onClick={handleSubmit}>
-                    {loading ? "loading" : "Login"}
+                <button className='rounded-sm p-3 bg-blue-300' onClick={handleSubmit}>
+                    {loading ? "loading..." : "Login"}
                 </button>
                 <Toaster position='top-right' richColors />
             </div>

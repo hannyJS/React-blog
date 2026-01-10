@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import Navbar from "./navbar";
+import Footer from "./footer";
 import axios from "axios"
 import { toast, Toaster } from "sonner";
 import {useNavigate } from "react-router-dom";
@@ -56,16 +57,17 @@ export default function Create() {
   return (
     <>
       <Navbar/>
-    <div className="flex flex-col text-center h-screen justify-center items-center shadow-sm">
+    <div className="flex flex-col text-center h-screen justify-center items-center shadow-sm mx-auto max-w-xl px-4">
       <h3 className="text-2xl font-bold p-3">Create your blog post</h3>
-      <div className="flex flex-col space-y-3">
-        <input type="text" name="" id="" placeholder="Username" className="border-2 border-blue-500 w-xl outline-blue-500 p-2 rounded-sm" required onChange={(e) => setAuthor(e.target.value)}/>
-        <input type="text" name="" id="" placeholder="Enter your blog topic" className="border-2 border-blue-500 w-xl outline-blue-500 p-2 rounded-sm" required onChange={(e) => setTitle(e.target.value)}/>
-        <textarea cols="60" className="border-2 border-blue-500 w-xl outline-blue-500 p-2 rounded-sm text-gray-600" required onChange={(e)=> setContent(e.target.value)}>Write your blog</textarea>
-        <button className="bg-blue-500 p-2 rounded-sm" onClick={handleButton}>Create </button>
+      <div className="flex flex-col space-y-3 p-3 w-full">
+        <input type="text" name="" id="" placeholder="Username" className="border-2 border-blue-500 outline-blue-500 p-2 rounded-sm" required onChange={(e) => setAuthor(e.target.value)}/>
+        <input type="text" name="" id="" placeholder="Enter your blog topic" className="border-2 border-blue-500  outline-blue-500 p-2 rounded-sm" required onChange={(e) => setTitle(e.target.value)}/>
+        <textarea cols="60" className="border-2 border-blue-500 outline-blue-500 p-2 rounded-sm text-gray-600" required onChange={(e)=> setContent(e.target.value)}>Write your blog</textarea>
+        <button className="bg-blue-300 p-2 rounded-sm" onClick={handleButton}>Create </button>
       </div>
       <Toaster position="top-right" richColors/>
     </div>
+    <Footer/>
     </>
   )
 }

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Navbar from "./navbar";
+import Footer from "./footer";
 import axios from "axios";
 import { toast, Toaster } from "sonner"
 import { Link } from "react-router-dom";
@@ -36,13 +37,13 @@ export default function Register() {
     return (
         <>
             <Navbar />
-            <section className="flex flex-col text-center h-screen justify-center items-center max-w-4xl mx-auto">
+            <section className="flex flex-col text-center h-screen justify-center items-center max-w-xl mx-auto px-4">
                 <h2 className="text-2xl font-bold p-2">Register</h2>
-                <div className="flex flex-col space-y-3">
-                    <input type="text" placeholder="Username" className="border-2 border-blue-500 w-xl outline-blue-500 p-2 rounded-sm" onChange={(e) => setUsername(e.target.value)} />
-                    <input type="email" placeholder="Email Address" className="border-2 border-blue-500 w-xl outline-blue-500 p-2 rounded-sm" onChange={(e) => setEmail(e.target.value)} />
-                    <input type="Password" placeholder="Password" className="border-2 border-blue-500 w-xl outline-blue-500 p-2 rounded-sm" onChange={(e) => setPassword(e.target.value)} />
-                    <button onClick={handleSubmit} className="bg-blue-500 rounded-sm p-2">
+                <div className="flex flex-col space-y-3 p-3 w-full"> 
+                    <input type="text" placeholder="Username" className="border-2 border-blue-500 outline-blue-500 p-2 rounded-sm" onChange={(e) => setUsername(e.target.value)} />
+                    <input type="email" placeholder="Email Address" className="border-2 border-blue-500 outline-blue-500 p-2 rounded-sm" onChange={(e) => setEmail(e.target.value)} />
+                    <input type="Password" placeholder="Password" className="border-2 border-blue-500 outline-blue-500 p-2 rounded-sm" onChange={(e) => setPassword(e.target.value)} />
+                    <button onClick={handleSubmit} className="bg-blue-300 rounded-sm p-3">
                         {loading ? "loading" : "Register"}
                     </button>
                     <div>
@@ -51,6 +52,7 @@ export default function Register() {
                     <Toaster position='top-right' richColors />
                 </div>
             </section>
+            <Footer/>
         </>
     )
 }
